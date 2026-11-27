@@ -1,5 +1,5 @@
 catalog:
-  '@projectwallace/css-parser': ~0.21.0
+  '@projectwallace/css-parser': https://pkg.pr.new/@projectwallace/css-parser@21e72bd
 
 overrides:
   '@projectwallace/css-parser': 'catalog:'
