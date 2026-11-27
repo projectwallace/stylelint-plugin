@@ -5,21 +5,21 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@projectwallace/css-parser': ~0.21.0
+  '@projectwallace/css-parser': https://pkg.pr.new/@projectwallace/css-parser@21e72bd
 
 importers:
 
   .:
     dependencies:
       '@projectwallace/css-analyzer':
-        specifier: ^10.1.0
-        version: 10.2.1
+        specifier: https://pkg.pr.new/@projectwallace/css-analyzer@cfa2f10
+        version: https://pkg.pr.new/@projectwallace/css-analyzer@cfa2f10
       '@projectwallace/css-layer-tree':
         specifier: ^2.2.0
         version: 2.2.0
       '@projectwallace/css-parser':
-        specifier: ~0.21.0
-        version: 0.21.0
+        specifier: https://pkg.pr.new/@projectwallace/css-parser@21e72bd
+        version: https://pkg.pr.new/@projectwallace/css-parser@21e72bd
     devDependencies:
       '@projectwallace/preset-oxlint':
         specifier: ^0.0.13
@@ -629,16 +629,18 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@projectwallace/css-analyzer@10.2.1':
-    resolution: {integrity: sha512-IRNfE14KZchdyPjCkCyNkD+AfNgVuNuVc+2DF8Affk5AO0wd7Xq83EA/PZ636CNA9eqhME0FYKB3mLb/45hZ7A==}
+  '@projectwallace/css-analyzer@https://pkg.pr.new/@projectwallace/css-analyzer@cfa2f10':
+    resolution: {integrity: sha512-9fQ5VWwxa5peTYdwtdhPT6OYBqVQUnpUmN1zqjUul+ZG66xQQEZWZ+uFxopMhB/yDhywdPEXQlPPR41+owSrcQ==, tarball: https://pkg.pr.new/@projectwallace/css-analyzer@cfa2f10}
+    version: 10.1.0
     engines: {node: '>=22.18.0', pnpm: '>=11.0.0'}
 
   '@projectwallace/css-layer-tree@2.2.0':
     resolution: {integrity: sha512-npcxXAEhKbAt6UgeX1erNifTaHsJL1i9u8PRyaeXavV79W9yECbvHd/ZS9pdXDiGqUu1ISl4/2sdCKhkplYXHg==}
     engines: {node: '>=18.0.0', pnpm: '>=11.16.0'}
 
-  '@projectwallace/css-parser@0.21.0':
-    resolution: {integrity: sha512-v1sJgii+TrDyQ9x+qa4XJBIekVbO3A5SzamONJ2GR40GoZvK32bp8Kz3XgATRXQMqxThayUxGoDF8egYYu0q1g==}
+  '@projectwallace/css-parser@https://pkg.pr.new/@projectwallace/css-parser@21e72bd':
+    resolution: {integrity: sha512-LvlKfQh59nV7cxC9EjyqszFzgNZRJuOk5diGOvAIe/NcJ471ea6qynx+CyttWeUAiJxX5l3IaxoL12WRbYVhhw==, tarball: https://pkg.pr.new/@projectwallace/css-parser@21e72bd}
+    version: 0.21.0
     engines: {pnpm: '>=11.0.0'}
 
   '@projectwallace/preset-oxlint@0.0.13':
@@ -1826,15 +1828,15 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.99.0':
     optional: true
 
-  '@projectwallace/css-analyzer@10.2.1':
+  '@projectwallace/css-analyzer@https://pkg.pr.new/@projectwallace/css-analyzer@cfa2f10':
     dependencies:
-      '@projectwallace/css-parser': 0.21.0
+      '@projectwallace/css-parser': https://pkg.pr.new/@projectwallace/css-parser@21e72bd
 
   '@projectwallace/css-layer-tree@2.2.0':
     dependencies:
-      '@projectwallace/css-parser': 0.21.0
+      '@projectwallace/css-parser': https://pkg.pr.new/@projectwallace/css-parser@21e72bd
 
-  '@projectwallace/css-parser@0.21.0': {}
+  '@projectwallace/css-parser@https://pkg.pr.new/@projectwallace/css-parser@21e72bd': {}
 
   '@projectwallace/preset-oxlint@0.0.13(oxlint@1.99.0)':
     dependencies:
