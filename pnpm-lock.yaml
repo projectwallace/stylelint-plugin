@@ -22,8 +22,8 @@ importers:
         version: 0.20.0
     devDependencies:
       '@projectwallace/preset-oxlint':
-        specifier: ^0.0.12
-        version: 0.0.12(oxlint@1.89.0)
+        specifier: ^0.0.13
+        version: 0.0.13(oxlint@1.89.0)
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.5
@@ -669,8 +669,8 @@ packages:
     resolution: {integrity: sha512-DACi18aYryfiiEs/orFYB+1aE9uPkq8DmwwOkrKZydbwqPnP0hUl+0xESnIfbld2p2zF23ufJNfBZyV3HQD0/g==}
     engines: {pnpm: '>=11.0.0'}
 
-  '@projectwallace/preset-oxlint@0.0.12':
-    resolution: {integrity: sha512-Amy4yCmGM2ZbPfWauhMRQ+s32w9LEZV4FTdccxGrL/2zr15+giWv27dlhWnfRhtKVYrRhWkEFYQ5tWvdl/DbxA==}
+  '@projectwallace/preset-oxlint@0.0.13':
+    resolution: {integrity: sha512-aVyVp2j1qjZEtKKyok2a5WYnArG+Hw1yjL/W0k2Q4sMzUMyt7z9iEg6aR9Nc0gVpknRsZfFRQrKQrZyq5n4pbQ==}
     peerDependencies:
       oxlint: ^1.0.0
 
@@ -2229,7 +2229,7 @@ snapshots:
 
   '@projectwallace/css-parser@0.20.0': {}
 
-  '@projectwallace/preset-oxlint@0.0.12(oxlint@1.89.0)':
+  '@projectwallace/preset-oxlint@0.0.13(oxlint@1.89.0)':
     dependencies:
       oxlint: 1.89.0
 
