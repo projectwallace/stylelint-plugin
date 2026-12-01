@@ -54,7 +54,7 @@ export function define_unique_rule<M extends Match>(
 			`Expected no more than ${expected} unique ${label} but found ${actual}`,
 	})
 
-	const ruleFunction = (primaryOption: number, secondaryOptions?: SecondaryOptions) => {
+	function ruleFunction(primaryOption: number, secondaryOptions?: SecondaryOptions) {
 		return (root: Root, result: stylelint.PostcssResult) => {
 			const valid_options = validate_options_with_ignore(
 				result,

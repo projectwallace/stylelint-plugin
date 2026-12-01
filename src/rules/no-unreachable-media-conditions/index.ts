@@ -58,7 +58,7 @@ function find_contradiction_in_prelude(prelude: AtrulePrelude): Contradiction | 
 	return null
 }
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

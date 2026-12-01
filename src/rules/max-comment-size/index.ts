@@ -16,7 +16,7 @@ interface SecondaryOptions {
 	ignoreCopyrightComments?: boolean
 }
 
-const ruleFunction = (primaryOption: number, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOption: number, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(
 			result,

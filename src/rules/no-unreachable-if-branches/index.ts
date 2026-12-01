@@ -15,7 +15,7 @@ const messages = utils.ruleMessages(rule_name, {
 	rejected: () => `Unexpected else condition that is not the last branch in if()`,
 })
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

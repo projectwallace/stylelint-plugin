@@ -23,7 +23,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Expected "initial-value" [${value}] of @property "${name}" to match syntax ${syntax}`,
 })
 
-const ruleFunction = (primaryOptions: true) => {
+function ruleFunction(primaryOptions: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOptions,

@@ -19,7 +19,7 @@ function normalize(value: string | undefined, fallback: string): string {
 	return v || fallback
 }
 
-const ruleFunction = (primaryOptions: true) => {
+function ruleFunction(primaryOptions: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOptions,

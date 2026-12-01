@@ -12,7 +12,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Expected a declaration uniqueness ratio of at least ${expected} but got ${actual}`,
 })
 
-const ruleFunction = (primaryOption: number) => {
+function ruleFunction(primaryOption: number) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

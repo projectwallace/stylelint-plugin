@@ -24,7 +24,7 @@ function is_single_value(value: string): boolean {
 	return parse_value(value).child_count === 1
 }
 
-const ruleFunction = (primaryOption: true, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(
 			result,
