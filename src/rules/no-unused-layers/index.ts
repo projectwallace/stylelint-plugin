@@ -41,7 +41,7 @@ function mark_import_layer_used(atRule: AtRule, tracker: DefinedUsed<AtRule>) {
 	}
 }
 
-const ruleFunction = (primaryOptions: true, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOptions: true, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOptions,

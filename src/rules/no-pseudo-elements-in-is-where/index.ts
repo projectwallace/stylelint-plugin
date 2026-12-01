@@ -16,7 +16,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Unexpected pseudo-element "${pseudo_element}" inside ":${pseudo_function}()"`,
 })
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

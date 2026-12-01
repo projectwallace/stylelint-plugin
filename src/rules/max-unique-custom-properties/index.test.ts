@@ -143,8 +143,9 @@ test('should not count regular properties or var() usages', async () => {
 // @property registrations
 // ---------------------------------------------------------------------------
 
-const registration = (name: string) =>
-	`@property ${name} { syntax: "<length>"; inherits: false; initial-value: 0px; }`
+function registration(name: string) {
+	return `@property ${name} { syntax: "<length>"; inherits: false; initial-value: 0px; }`
+}
 
 test('should count custom properties registered with @property', async () => {
 	const { warnings, errored } = await lint(
