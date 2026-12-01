@@ -2,8 +2,9 @@ import { describe, test, expect } from 'vitest'
 import { define_rule as define_rule_typed, get_rule_url } from './define-rule.js'
 
 type Registered = { ruleName: string; rule: any }
-const define_rule = (...args: Parameters<typeof define_rule_typed>) =>
-	define_rule_typed(...args) as unknown as Registered
+function define_rule(...args: Parameters<typeof define_rule_typed>) {
+	return define_rule_typed(...args) as unknown as Registered
+}
 
 describe('get_rule_url', () => {
 	test('strips the projectwallace/ prefix', () => {
@@ -20,7 +21,9 @@ describe('define_rule', () => {
 	const messages = { rejected: () => 'nope' }
 
 	test('attaches ruleName, messages and meta to the rule function', () => {
-		const fn = () => () => {}
+		function fn() {
+			return () => {}
+		}
 		const plugin = define_rule('projectwallace/test-rule', fn, messages)
 		expect(plugin.ruleName).toBe('projectwallace/test-rule')
 		expect(plugin.rule).toBe(fn)

@@ -1,7 +1,7 @@
 import stylelint from 'stylelint'
 import type { Root, AtRule } from 'postcss'
 import { get_font_families } from '@projectwallace/css-analyzer/values'
-import { str_equals, str_index_of, is_custom } from '@projectwallace/css-parser/string-utils'
+import { str_index_of, is_custom } from '@projectwallace/css-parser/string-utils'
 import { is_allowed, validate_options_with_ignore } from '../../utils/option-validators.js'
 import { parse_value } from '@projectwallace/css-parser/parse-value'
 import { parse_value_of } from '../../utils/parse.js'
@@ -25,7 +25,7 @@ function normalize_family(name: string): string {
 	return name.replaceAll(/\s+/g, ' ')
 }
 
-const ruleFunction = (primaryOptions: true, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOptions: true, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = validate_options_with_ignore(
 			result,
@@ -67,7 +67,9 @@ const ruleFunction = (primaryOptions: true, secondaryOptions?: SecondaryOptions)
 		}
 
 		const used = new Set<string>()
-		const use = (name: string) => used.add(name.toLowerCase())
+		function use(name: string) {
+			return used.add(name.toLowerCase())
+		}
 
 		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
 		const referenceRoots = (result.stylelint.referenceRoots as Root[] | undefined) ?? []

@@ -17,7 +17,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Unexpected invalid z-index value "${value}": expected a 32-bit integer`,
 })
 
-const ruleFunction = (primaryOptions: true) => {
+function ruleFunction(primaryOptions: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOptions,

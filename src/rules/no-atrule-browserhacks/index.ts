@@ -14,7 +14,7 @@ const messages = utils.ruleMessages(rule_name, {
 	rejected: (hack: string) => `Unexpected browserhack in at-rule prelude "${hack}"`,
 })
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

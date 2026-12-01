@@ -26,7 +26,7 @@ function is_valid_specificity(v: unknown): boolean {
 	)
 }
 
-const ruleFunction = (primaryOption: Specificity) => {
+function ruleFunction(primaryOption: Specificity) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

@@ -16,7 +16,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Expected an embedded content size of no more than ${expected} bytes but found ${actual}`,
 })
 
-const ruleFunction = (primaryOption: number) => {
+function ruleFunction(primaryOption: number) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,

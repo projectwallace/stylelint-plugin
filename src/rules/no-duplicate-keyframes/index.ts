@@ -12,7 +12,7 @@ const messages = utils.ruleMessages(rule_name, {
 	rejected: (name: string) => `Unexpected duplicate @keyframes name "${name}"`,
 })
 
-const ruleFunction = (primaryOptions: true) => {
+function ruleFunction(primaryOptions: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const valid_options = utils.validateOptions(result, rule_name, {
 			actual: primaryOptions,

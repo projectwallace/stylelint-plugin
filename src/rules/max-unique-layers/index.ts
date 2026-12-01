@@ -46,7 +46,7 @@ function collect(nodes: TreeNode[], scope: string, found: FoundLayer[]) {
 	}
 }
 
-const ruleFunction = (primaryOption: number, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOption: number, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = validate_options_with_ignore(
 			result,
