@@ -11,7 +11,9 @@ import { define_unique_rule } from '../../utils/define-unique-rule.js'
  * `2px  4px` becomes `2px 4px` and `4px/3px` becomes `4px / 3px`.
  */
 function normalize(value: string): string {
-	return [...parse_value(value).children].map((node) => node.text).join(' ')
+	return parse_value(value)
+		.map((node) => node.text)
+		.join(' ')
 }
 
 const plugin: stylelint.Plugin = define_unique_rule({

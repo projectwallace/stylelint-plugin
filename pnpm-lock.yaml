@@ -5,7 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@projectwallace/css-parser': ~0.20.0
+  '@projectwallace/css-parser': ~0.20.1
 
 importers:
 
@@ -18,8 +18,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0
       '@projectwallace/css-parser':
-        specifier: ~0.20.0
-        version: 0.20.0
+        specifier: ~0.20.1
+        version: 0.20.1
     devDependencies:
       '@projectwallace/preset-oxlint':
         specifier: ^0.0.13
@@ -646,8 +646,8 @@ packages:
     resolution: {integrity: sha512-npcxXAEhKbAt6UgeX1erNifTaHsJL1i9u8PRyaeXavV79W9yECbvHd/ZS9pdXDiGqUu1ISl4/2sdCKhkplYXHg==}
     engines: {node: '>=18.0.0', pnpm: '>=11.16.0'}
 
-  '@projectwallace/css-parser@0.20.0':
-    resolution: {integrity: sha512-DACi18aYryfiiEs/orFYB+1aE9uPkq8DmwwOkrKZydbwqPnP0hUl+0xESnIfbld2p2zF23ufJNfBZyV3HQD0/g==}
+  '@projectwallace/css-parser@0.20.1':
+    resolution: {integrity: sha512-l4xpTYqRpn1rnzAbTwIT2bqgvlYWyrWYox217MFXoV8Fv+UcRDuX9ewQywKfCaZZ60E5xpJ49PO3stoD5hzOOw==}
     engines: {pnpm: '>=11.0.0'}
 
   '@projectwallace/preset-oxlint@0.0.13':
@@ -1946,13 +1946,13 @@ snapshots:
 
   '@projectwallace/css-analyzer@10.1.0':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
   '@projectwallace/css-layer-tree@2.2.0':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
-  '@projectwallace/css-parser@0.20.0': {}
+  '@projectwallace/css-parser@0.20.1': {}
 
   '@projectwallace/preset-oxlint@0.0.13(oxlint@1.95.0)':
     dependencies:

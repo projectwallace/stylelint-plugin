@@ -38,15 +38,7 @@ function ruleFunction(primaryOption: true) {
 					return
 				}
 
-				let has_else = false
-				node.for_each((child) => {
-					if (is_if_branch(child) && child.is_else) {
-						has_else = true
-						return false
-					}
-				})
-
-				if (!has_else) {
+				if (!node.some((child) => is_if_branch(child) && child.is_else)) {
 					utils.report({
 						result,
 						ruleName: rule_name,
