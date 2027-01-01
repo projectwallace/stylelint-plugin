@@ -1,12 +1,6 @@
 import stylelint from 'stylelint'
 import type { Root } from 'postcss'
-import {
-	get_definition,
-	get_definitions,
-	get_apply,
-	collect_var_names,
-	walk_function_calls,
-} from '../../utils/function-mixin.js'
+import { get_definitions, collect_var_names } from '../../utils/function-mixin.js'
 import { is_allowed } from '../../utils/option-validators.js'
 import { define_rule } from '../../utils/define-rule.js'
 
@@ -22,7 +16,7 @@ interface SecondaryOptions {
 	ignore?: Array<string | RegExp>
 }
 
-const ruleFunction = (primaryOption: true, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,
@@ -33,13 +27,16 @@ const ruleFunction = (primaryOption: true, secondaryOptions?: SecondaryOptions) 
 			return
 		}
 
-		const report = (
+		function report(
 			node: Parameters<typeof utils.report>[0]['node'],
 			message: string,
 			location: { word?: string; index?: number; endIndex?: number } = {},
-		) => utils.report({ result, ruleName: rule_name, message, node, ...location })
-		const is_ignored = (value: string) =>
-			secondaryOptions?.ignore !== undefined && is_allowed(value, secondaryOptions.ignore)
+		) {
+			return utils.report({ result, ruleName: rule_name, message, node, ...location })
+		}
+		function is_ignored(value: string) {
+			return secondaryOptions?.ignore !== undefined && is_allowed(value, secondaryOptions.ignore)
+		}
 		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
 
 		for (const definition of get_definitions(root)) {

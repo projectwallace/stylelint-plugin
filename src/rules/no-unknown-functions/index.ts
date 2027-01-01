@@ -16,7 +16,7 @@ interface SecondaryOptions {
 	ignore?: Array<string | RegExp>
 }
 
-const ruleFunction = (primaryOption: true, secondaryOptions?: SecondaryOptions) => {
+function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,
@@ -27,13 +27,16 @@ const ruleFunction = (primaryOption: true, secondaryOptions?: SecondaryOptions) 
 			return
 		}
 
-		const report = (
+		function report(
 			node: Parameters<typeof utils.report>[0]['node'],
 			message: string,
 			location: { word?: string; index?: number; endIndex?: number } = {},
-		) => utils.report({ result, ruleName: rule_name, message, node, ...location })
-		const is_ignored = (value: string) =>
-			secondaryOptions?.ignore !== undefined && is_allowed(value, secondaryOptions.ignore)
+		) {
+			return utils.report({ result, ruleName: rule_name, message, node, ...location })
+		}
+		function is_ignored(value: string) {
+			return secondaryOptions?.ignore !== undefined && is_allowed(value, secondaryOptions.ignore)
+		}
 		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
 		const reference_roots = (result.stylelint.referenceRoots as Root[] | undefined) ?? []
 

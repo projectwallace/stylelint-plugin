@@ -124,7 +124,7 @@ export function walk_function_calls(
 /** Names referenced through `var()` in the declarations and `@apply` arguments below `container`. */
 export function collect_var_names(container: Container): Set<string> {
 	const names = new Set<string>()
-	const add = (node: CSSNode) => {
+	function add(node: CSSNode) {
 		if (is_function(node) && str_equals('var', node.name)) {
 			const first = node.first_child
 			if (first && is_identifier(first)) {

@@ -1,13 +1,7 @@
 import stylelint from 'stylelint'
 import type { Root } from 'postcss'
 import { is_custom } from '@projectwallace/css-parser/string-utils'
-import {
-	get_definition,
-	get_definitions,
-	get_apply,
-	collect_var_names,
-	walk_function_calls,
-} from '../../utils/function-mixin.js'
+import { get_definition, get_apply } from '../../utils/function-mixin.js'
 import { define_rule } from '../../utils/define-rule.js'
 
 const { utils } = stylelint
@@ -19,7 +13,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Unexpected name "${name}" for @${at_rule}, names must start with "--"`,
 })
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,
@@ -30,11 +24,13 @@ const ruleFunction = (primaryOption: true) => {
 			return
 		}
 
-		const report = (
+		function report(
 			node: Parameters<typeof utils.report>[0]['node'],
 			message: string,
 			location: { word?: string; index?: number; endIndex?: number } = {},
-		) => utils.report({ result, ruleName: rule_name, message, node, ...location })
+		) {
+			return utils.report({ result, ruleName: rule_name, message, node, ...location })
+		}
 
 		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
 

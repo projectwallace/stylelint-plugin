@@ -13,7 +13,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Unexpected local variable "${name}" that shadows a parameter of ${owner}`,
 })
 
-const ruleFunction = (primaryOption: true) => {
+function ruleFunction(primaryOption: true) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,
@@ -24,34 +24,38 @@ const ruleFunction = (primaryOption: true) => {
 			return
 		}
 
-		const report = (
+		function report(
 			node: Parameters<typeof utils.report>[0]['node'],
 			message: string,
 			location: { word?: string; index?: number; endIndex?: number } = {},
-		) => utils.report({ result, ruleName: rule_name, message, node, ...location })
+		) {
+			return utils.report({ result, ruleName: rule_name, message, node, ...location })
+		}
 
-		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
+		function check(
+			container: Container,
+			{ kind, name }: ReturnType<typeof get_definitions>[number],
+			names: Set<string>,
+		) {
+			container.walkDecls((declaration) => {
+				if (is_custom(declaration.prop) && names.has(declaration.prop)) {
+					report(declaration, messages.rejected(declaration.prop, `@${kind} ${name}`), {
+						word: declaration.prop,
+					})
+				}
+			})
+		}
 
 		for (const definition of get_definitions(root)) {
 			const names = new Set(definition.params.map((parameter) => parameter.name))
 			if (names.size === 0) {
 				continue
 			}
-			const check = (container: Container) =>
-				container.walkDecls((declaration) => {
-					if (is_custom(declaration.prop) && names.has(declaration.prop)) {
-						report(
-							declaration,
-							messages.rejected(declaration.prop, `@${definition.kind} ${definition.name}`),
-							{ word: declaration.prop },
-						)
-					}
-				})
 			if (definition.kind === 'function') {
-				check(definition.node)
+				check(definition.node, definition, names)
 			} else {
 				// In a mixin only @private properties shadow a parameter
-				definition.node.walkAtRules(/^private$/i, check)
+				definition.node.walkAtRules(/^private$/i, (at_rule) => check(at_rule, definition, names))
 			}
 		}
 	}

@@ -13,7 +13,7 @@ const messages = utils.ruleMessages(rule_name, {
 		`Expected no more than ${expected} parameters for ${name} but found ${actual}`,
 })
 
-const ruleFunction = (primaryOption: number) => {
+function ruleFunction(primaryOption: number) {
 	return (root: Root, result: stylelint.PostcssResult) => {
 		const validOptions = utils.validateOptions(result, rule_name, {
 			actual: primaryOption,
@@ -24,11 +24,13 @@ const ruleFunction = (primaryOption: number) => {
 			return
 		}
 
-		const report = (
+		function report(
 			node: Parameters<typeof utils.report>[0]['node'],
 			message: string,
 			location: { word?: string; index?: number; endIndex?: number } = {},
-		) => utils.report({ result, ruleName: rule_name, message, node, ...location })
+		) {
+			return utils.report({ result, ruleName: rule_name, message, node, ...location })
+		}
 
 		// referenceRoots is available in stylelint >=17.9.0; undefined in older versions
 
