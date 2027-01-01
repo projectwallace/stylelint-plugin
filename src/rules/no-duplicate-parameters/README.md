@@ -9,7 +9,7 @@ Disallow duplicate parameter names in `@function` and `@mixin`.
  *                This duplicate parameter */
 ```
 
-Declaring the same parameter name twice makes the whole `@function` or `@mixin` rule invalid, so it is ignored by the browser.
+According to the CSS Mixins spec, declaring the same parameter name twice makes the whole [`@function`](https://drafts.csswg.org/css-mixins-1/#function-prelude) or [`@mixin`](https://drafts.csswg.org/css-mixins-1/#mixin-prelude) rule invalid, so it is ignored by the browser.
 
 ## Options
 
