@@ -2,6 +2,7 @@ import stylelint from 'stylelint'
 import type { Root } from 'postcss'
 import { get_definitions, get_apply } from '../../utils/function-mixin.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -45,9 +46,11 @@ function ruleFunction(primaryOption: true) {
 			const apply = get_apply(at_rule)
 			const expected = apply && parameter_counts.get(apply.name)
 			if (apply && expected !== undefined && apply.argument_count > expected) {
-				report(at_rule, messages.rejected(apply.name, apply.argument_count, expected), {
-					word: apply.name,
-				})
+				report(
+					at_rule,
+					messages.rejected(apply.name, apply.argument_count, expected),
+					get_name_position(at_rule, apply.name),
+				)
 			}
 		})
 	}

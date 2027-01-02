@@ -61,3 +61,8 @@ test(`should error when a function has a regular declaration`, async () => {
 		`Unexpected property "color" in @function, only result and custom properties are valid (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function --f() { color: red; result: 1; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 19, endColumn: 24 })
+})

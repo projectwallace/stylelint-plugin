@@ -2,6 +2,7 @@ import stylelint from 'stylelint'
 import type { Root } from 'postcss'
 import { get_definitions, walk_function_calls } from '../../utils/function-mixin.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_value_offset } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -38,9 +39,10 @@ function ruleFunction(primaryOption: true) {
 				if (declaration.parent !== definition.node) {
 					return
 				}
-				walk_function_calls(declaration, (name) => {
+				walk_function_calls(declaration, (name, node) => {
 					if (name === definition.name) {
-						report(declaration, messages.rejected(name), { word: name })
+						const index = get_value_offset(declaration) + node.start
+						report(declaration, messages.rejected(name), { index, endIndex: index + name.length })
 					}
 				})
 			})

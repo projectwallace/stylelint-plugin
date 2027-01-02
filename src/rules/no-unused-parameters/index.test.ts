@@ -106,3 +106,8 @@ test(`should error when several parameters are unused`, async () => {
 		`Unexpected unused parameter "--b" of @function --f (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin --m(--a, --unused) { color: var(--a); }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 17, endColumn: 25 })
+})

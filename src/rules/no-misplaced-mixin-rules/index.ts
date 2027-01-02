@@ -57,11 +57,13 @@ function ruleFunction(primaryOption: true) {
 					messages.rejected(
 						'Unexpected @mixin inside a style rule, @mixin can only be used at the top level',
 					),
+					{ word: at_rule.name },
 				)
 			} else if (name === 'contents' && !has_ancestor(at_rule.parent, is_mixin)) {
 				report(
 					at_rule,
 					messages.rejected('Unexpected @contents outside of a @mixin, it is ignored'),
+					{ word: at_rule.name },
 				)
 			} else if (
 				name === 'apply' &&
@@ -70,6 +72,7 @@ function ruleFunction(primaryOption: true) {
 				report(
 					at_rule,
 					messages.rejected('Unexpected @apply outside of a style rule or @mixin, it is ignored'),
+					{ word: at_rule.name },
 				)
 			}
 		})

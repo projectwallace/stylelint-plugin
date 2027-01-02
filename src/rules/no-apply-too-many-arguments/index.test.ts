@@ -71,3 +71,8 @@ test(`should error when arguments are passed to a mixin without parameters`, asy
 		`Unexpected 1 arguments for mixin "--m", it only has 0 parameters (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin --m { color: red; } a { @apply --m(1px); }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 39, endColumn: 42 })
+})

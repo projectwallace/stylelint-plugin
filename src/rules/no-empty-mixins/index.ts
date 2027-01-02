@@ -2,6 +2,7 @@ import stylelint from 'stylelint'
 import type { Root } from 'postcss'
 import { get_definitions } from '../../utils/function-mixin.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -41,7 +42,11 @@ function ruleFunction(primaryOption: true) {
 				}
 			})
 			if (is_empty) {
-				report(definition.node, messages.rejected(definition.name), { word: definition.name })
+				report(
+					definition.node,
+					messages.rejected(definition.name),
+					get_name_position(definition.node, definition.name),
+				)
 			}
 		}
 	}

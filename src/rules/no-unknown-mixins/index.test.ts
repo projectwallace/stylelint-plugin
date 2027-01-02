@@ -67,3 +67,8 @@ test(`should error when an applied mixin with arguments is not defined`, async (
 		`Unexpected unknown mixin "--m" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('a { @apply ply; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 12, endColumn: 15 })
+})

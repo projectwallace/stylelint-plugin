@@ -87,3 +87,8 @@ test(`should error when @apply is used in a top level @media`, async () => {
 		`Unexpected @apply outside of a style rule or @mixin, it is ignored (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('a { @contents; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 6, endColumn: 14 })
+})

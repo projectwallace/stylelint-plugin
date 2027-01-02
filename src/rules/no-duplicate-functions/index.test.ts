@@ -62,3 +62,8 @@ test(`should error when the same function name is defined three times`, async ()
 		`Unexpected duplicate @function "--f" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function --f() { result: 1; }\n@function --f() { result: 2; }')
+	expect(warnings[0]).toMatchObject({ line: 2, column: 11, endColumn: 14 })
+})

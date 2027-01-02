@@ -34,7 +34,7 @@ function ruleFunction(primaryOption: true) {
 
 		for (const definition of get_definitions(root, 'mixin')) {
 			definition.node.walkAtRules(/^layer$/i, (at_rule) => {
-				report(at_rule, messages.rejected())
+				report(at_rule, messages.rejected(), { word: at_rule.name })
 			})
 		}
 	}

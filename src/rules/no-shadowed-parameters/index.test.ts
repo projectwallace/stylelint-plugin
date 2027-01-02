@@ -55,3 +55,8 @@ test(`should error when a @private property shadows a mixin parameter`, async ()
 		`Unexpected local variable "--a" that shadows a parameter of @mixin --m (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function --f(--a) { --a: 1px; result: var(--a); }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 22, endColumn: 25 })
+})

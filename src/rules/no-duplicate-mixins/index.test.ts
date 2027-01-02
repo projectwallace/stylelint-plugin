@@ -62,3 +62,8 @@ test(`should error when the same mixin name is defined three times`, async () =>
 		`Unexpected duplicate @mixin "--m" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin --m { color: red; }\n@mixin --m { color: blue; }')
+	expect(warnings[0]).toMatchObject({ line: 2, column: 8, endColumn: 11 })
+})

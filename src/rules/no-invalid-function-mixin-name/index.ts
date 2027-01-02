@@ -3,6 +3,7 @@ import type { Root } from 'postcss'
 import { is_custom } from '@projectwallace/css-parser/string-utils'
 import { get_definition, get_apply } from '../../utils/function-mixin.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -37,7 +38,11 @@ function ruleFunction(primaryOption: true) {
 		root.walkAtRules(/^(function|mixin|apply)$/i, (at_rule) => {
 			const name = (get_definition(at_rule) ?? get_apply(at_rule))?.name
 			if (name !== undefined && !is_custom(name)) {
-				report(at_rule, messages.rejected(at_rule.name.toLowerCase(), name), { word: name })
+				report(
+					at_rule,
+					messages.rejected(at_rule.name.toLowerCase(), name),
+					get_name_position(at_rule, name),
+				)
 			}
 		})
 	}

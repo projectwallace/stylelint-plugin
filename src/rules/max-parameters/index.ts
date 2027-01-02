@@ -3,6 +3,7 @@ import type { Root } from 'postcss'
 import { get_definitions } from '../../utils/function-mixin.js'
 import { is_valid_positive_integer } from '../../utils/option-validators.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -43,7 +44,7 @@ function ruleFunction(primaryOption: number) {
 						definition.params.length,
 						primaryOption,
 					),
-					{ word: definition.name },
+					get_name_position(definition.node, definition.name),
 				)
 			}
 		}

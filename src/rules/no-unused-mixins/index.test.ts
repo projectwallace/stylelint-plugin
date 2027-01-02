@@ -71,3 +71,8 @@ test(`should error when only one of two mixins is used`, async () => {
 		`Unexpected unused @mixin "--m2" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin mix { color: red; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 8, endColumn: 11 })
+})

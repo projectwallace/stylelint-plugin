@@ -3,6 +3,7 @@ import type { Root } from 'postcss'
 import { get_definitions, walk_function_calls } from '../../utils/function-mixin.js'
 import { is_allowed } from '../../utils/option-validators.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_value_offset } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -48,9 +49,10 @@ function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) 
 		}
 
 		root.walkDecls((declaration) => {
-			walk_function_calls(declaration, (name) => {
+			walk_function_calls(declaration, (name, node) => {
 				if (!defined.has(name) && !is_ignored(name)) {
-					report(declaration, messages.rejected(name), { word: name })
+					const index = get_value_offset(declaration) + node.start
+					report(declaration, messages.rejected(name), { index, endIndex: index + name.length })
 				}
 			})
 		})

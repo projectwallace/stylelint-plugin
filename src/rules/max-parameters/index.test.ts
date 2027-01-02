@@ -62,3 +62,8 @@ test.each([0, -1, 1.5, '3'])('should not run when the primary option is %j', asy
 	const { errored } = await lint(`@function --f() {}`, option)
 	expect(errored).toBe(true)
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function --f(--a, --b) { result: 1; }', 1)
+	expect(warnings[0]).toMatchObject({ line: 1, column: 11, endColumn: 14 })
+})

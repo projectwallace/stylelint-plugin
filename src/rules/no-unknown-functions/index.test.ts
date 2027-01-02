@@ -73,3 +73,8 @@ test(`should error when a function is called in a nested value`, async () => {
 		`Unexpected unknown custom function "--f" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('a { margin: --x-y() --x(); }')
+	expect(warnings[1]).toMatchObject({ line: 1, column: 21, endColumn: 24 })
+})

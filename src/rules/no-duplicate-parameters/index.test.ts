@@ -53,3 +53,8 @@ test(`should error when a mixin repeats a parameter`, async () => {
 		`Unexpected duplicate parameter "--a" of @mixin --m (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin --m(\n\t--a,\n\t--a\n) {}')
+	expect(warnings[0]).toMatchObject({ line: 3, column: 2, endColumn: 5 })
+})

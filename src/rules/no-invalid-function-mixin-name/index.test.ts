@@ -63,3 +63,8 @@ test(`should error when an @apply name does not start with \`--\``, async () => 
 		`Unexpected name "m" for @apply, names must start with "--" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function fun() { result: 1; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 11, endColumn: 14 })
+})

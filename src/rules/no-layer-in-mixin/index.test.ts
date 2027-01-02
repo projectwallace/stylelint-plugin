@@ -51,3 +51,8 @@ test(`should error when a mixin contains a layer`, async () => {
 		`Unexpected @layer in @mixin, its contents are dropped when the mixin is applied (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin --m { @layer a { color: red; } }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 15, endColumn: 20 })
+})

@@ -3,6 +3,7 @@ import type { Root } from 'postcss'
 import { get_definitions, get_apply } from '../../utils/function-mixin.js'
 import { is_allowed } from '../../utils/option-validators.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -50,7 +51,7 @@ function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) 
 		root.walkAtRules(/^apply$/i, (at_rule) => {
 			const apply = get_apply(at_rule)
 			if (apply && !defined.has(apply.name) && !is_ignored(apply.name)) {
-				report(at_rule, messages.rejected(apply.name), { word: apply.name })
+				report(at_rule, messages.rejected(apply.name), get_name_position(at_rule, apply.name))
 			}
 		})
 	}

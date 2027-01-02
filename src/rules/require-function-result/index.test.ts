@@ -67,3 +67,8 @@ test(`should error when a function only has local variables`, async () => {
 		`Expected @function "--f" to have a result descriptor (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function fun() {}')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 11, endColumn: 14 })
+})

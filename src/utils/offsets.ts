@@ -9,3 +9,12 @@ export function get_value_offset(declaration: Declaration): number {
 export function get_params_offset(at_rule: AtRule): number {
 	return 1 + at_rule.name.length + (at_rule.raws.afterName ?? ' ').length
 }
+
+/** Where to report the name that starts the params of `@function`, `@mixin` and `@apply` */
+export function get_name_position(
+	at_rule: AtRule,
+	name: string,
+): { index: number; endIndex: number } {
+	const index = get_params_offset(at_rule)
+	return { index, endIndex: index + name.length }
+}

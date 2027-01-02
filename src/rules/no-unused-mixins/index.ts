@@ -5,6 +5,7 @@ import { DefinedUsed } from '@projectwallace/css-analyzer/utils/collections'
 import type { AtRule } from 'postcss'
 import { is_allowed } from '../../utils/option-validators.js'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -63,7 +64,7 @@ function ruleFunction(primaryOption: true, secondaryOptions?: SecondaryOptions) 
 
 		for (const [name, node] of tracker.unused_definitions()) {
 			if (node && !is_ignored(name)) {
-				report(node, messages.rejected(name), { word: name })
+				report(node, messages.rejected(name), get_name_position(node, name))
 			}
 		}
 	}

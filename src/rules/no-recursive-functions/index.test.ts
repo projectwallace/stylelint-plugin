@@ -55,3 +55,8 @@ test(`should error when a function calls itself in a local variable`, async () =
 		`Unexpected recursive call of @function "--f" in its own body (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function --f() { result: --f-x() --f(); }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 35, endColumn: 38 })
+})

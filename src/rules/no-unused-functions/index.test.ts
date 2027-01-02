@@ -71,3 +71,8 @@ test(`should error when only one of two functions is used`, async () => {
 		`Unexpected unused @function "--f2" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@function fun() { result: 1; }')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 11, endColumn: 14 })
+})

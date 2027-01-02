@@ -53,3 +53,8 @@ test(`should error when a mixin only has a comment`, async () => {
 		`Unexpected empty @mixin "--m" (${rule_name})`,
 	])
 })
+
+test(`should point at the offending token`, async () => {
+	const { warnings } = await lint('@mixin mix {}')
+	expect(warnings[0]).toMatchObject({ line: 1, column: 8, endColumn: 11 })
+})

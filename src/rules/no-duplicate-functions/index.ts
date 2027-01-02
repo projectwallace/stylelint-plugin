@@ -3,6 +3,7 @@ import type { Root } from 'postcss'
 import { get_definitions } from '../../utils/function-mixin.js'
 import type { AtRule, Container, Document } from 'postcss'
 import { define_rule } from '../../utils/define-rule.js'
+import { get_name_position } from '../../utils/offsets.js'
 
 const { utils } = stylelint
 
@@ -50,7 +51,11 @@ function ruleFunction(primaryOption: true) {
 		for (const definition of get_definitions(root, 'function')) {
 			const key = `${layer_of(definition.node)}|${definition.name}`
 			if (seen.has(key)) {
-				report(definition.node, messages.rejected(definition.name), { word: definition.name })
+				report(
+					definition.node,
+					messages.rejected(definition.name),
+					get_name_position(definition.node, definition.name),
+				)
 			}
 			seen.add(key)
 		}
